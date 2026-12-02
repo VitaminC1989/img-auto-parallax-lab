@@ -1,6 +1,8 @@
 # img-auto-parallax-lab
 
 > **DAIDO / 景深志** — 基于开源项目 **[antfu/img-auto-parallax](https://github.com/antfu/img-auto-parallax)** 构建的森山大道（Daido Moriyama）风格 WebGPU 单目景深视差摄影集与交互实验室。
+>
+> **在线预览（Vercel）**：https://img-auto-parallax-lab.vercel.app
 
 ![Hero 封面三层景深夹层效果](./docs/screenshots/hero.png)
 
