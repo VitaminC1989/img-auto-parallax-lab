@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --color-ground: #09090B;
+  --color-surface: #111114;
+  --color-elevated: #16161A;
+  --color-ink: #F4F4F5;
+  --color-muted: #A1A1AA;
+  --color-faint: #71717A;
+  --color-vermilion: #D93829;
+  --color-vermilion-hover: #E84738;
+
+  --font-display: 'Cormorant Garamond', 'Songti SC', 'Hiragino Mincho ProN', 'Noto Serif SC', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #09090B;
+    color: #F4F4F5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #09090B;
+    color: #F4F4F5;
+    overflow-x: clip;
+  }
+
+  * {
+    border-color: rgb(255 255 255 / 0.1);
+  }
+}
+
+img-auto-parallax {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.parallax-contain {
+  object-fit: contain;
+}
+
+.parallax-card-tilt {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.parallax-card-tilt[data-active] {
+  transform:
+    perspective(1200px)
+    rotateY(calc(var(--img-auto-parallax-x, 0) * 3.5deg))
+    rotateX(calc(var(--img-auto-parallax-y, 0) * -2.5deg));
+}
+
+.film-grain-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  opacity: 0.032;
+}
+
+/* Sharp range slider adhering strictly to 0px corner scale */
+input[type='range'].darkroom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgb(255 255 255 / 0.16);
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].darkroom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: #D93829;
+  border: 1px solid #F4F4F5;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+input[type='range'].darkroom-slider::-webkit-slider-thumb:hover {
+  background: #E84738;
+  transform: scale(1.1);
+}
+
+input[type='range'].darkroom-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: #D93829;
+  border: 1px solid #F4F4F5;
+  cursor: pointer;
+}
+
+input[type='range'].darkroom-slider:focus-visible {
+  outline: 1px solid #D93829;
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .parallax-card-tilt,
+  .parallax-card-tilt[data-active] {
+    transform: none !important;
+    transition: none !important;
+  }
+}
